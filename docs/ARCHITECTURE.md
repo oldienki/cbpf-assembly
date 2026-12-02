@@ -1,10 +1,10 @@
 <!-- Generated: 2026-12-02 | Base commit: uncommitted (working tree) -->
 
-# Project Architecture: cbpf_rs
+# Project Architecture: cbpf_assembly_rs
 
 ## 1. Overview & Domain Model
 
-`cbpf_rs` is a zero-dependency, `no_std` classic BPF (cBPF) toolchain for Linux, delivered as a single library crate. It provides three layers of functionality:
+`cbpf_assembly_rs` is a zero-dependency, `no_std` classic BPF (cBPF) toolchain for Linux, delivered as a single library crate. It provides three layers of functionality:
 
 - **Typed intermediate representation** of the classic BPF instruction set (`Instruction`, `Size`, `Src`, `AluOp`, `Cond`, `Target`, `Ancillary`).
 - **Two-pass assembler** that compiles typed IR into validated kernel-compatible bytecode (`Vec<SockFilter>`), enforcing the Linux kernel's cBPF verifier rules (forward-only jumps, 255-instruction jump range, `BPF_MAXINSNS` limit, mandatory terminal `ret`).
@@ -122,7 +122,7 @@ The library has no I/O of its own: no network clients, no file access, no syscal
 C4Context
     Person(dev, "Consumer", "Rust application filtering sockets")
     System_Ext(kernel, "Linux kernel", "cBPF verifier + socket filter runtime")
-    Container(lib, "cbpf_rs", "Rust, no_std + alloc", "Assembler, macro DSL, user-space VM")
+    Container(lib, "cbpf_assembly_rs", "Rust, no_std + alloc", "Assembler, macro DSL, user-space VM")
     Rel(dev, lib, "Builds filters with cbpf! / Instruction IR")
     Rel(lib, kernel, "Emits validated bytecode for SO_ATTACH_FILTER")
     Rel(dev, lib, "Executes filters in user space against test packets")

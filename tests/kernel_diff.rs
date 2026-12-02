@@ -4,7 +4,7 @@ use std::net::UdpSocket;
 use std::os::fd::AsRawFd;
 use std::time::Duration;
 
-use cbpf_rs::{cbpf, Assembler, PacketMeta, Program};
+use cbpf_assembly_rs::{cbpf, Assembler, PacketMeta, Program};
 
 fn attach_filter(sock: &UdpSocket, prog: &Program) -> std::io::Result<()> {
     let mut raw = prog.to_libc_filters();
@@ -111,7 +111,7 @@ fn diff_division_by_zero_in_register_x() {
     };
     let _ = code;
 
-    use cbpf_rs::{AluOp, Instruction::*, Size, Src};
+    use cbpf_assembly_rs::{AluOp, Instruction::*, Size, Src};
     let prog = Assembler::compile(&[
         LdAbs { size: Size::Byte, offset: 0 },
         Tax,

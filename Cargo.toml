@@ -1,10 +1,10 @@
 [package]
-name = "cbpf_rs"
+name = "cbpf_assembly_rs"
 version = "0.1.0"
 edition = "2024"
 description = "Zero-dependency no_std classic BPF (cBPF) assembler, macro DSL, and VM for Linux"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/oldienki/cbpf_rs"
+repository = "https://github.com/oldienki/cbpf_assembly_rs"
 
 [features]
 default = []
