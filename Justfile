@@ -1,4 +1,4 @@
-# cbpf_assembly_rs task runner — https://github.com/casey/just
+# cbpf_assembly task runner — https://github.com/casey/just
 
 default:
     @just --list

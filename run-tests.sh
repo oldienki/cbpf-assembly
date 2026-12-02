@@ -50,4 +50,4 @@ for target in aarch64-unknown-linux-musl x86_64-unknown-linux-musl; do
     fi
 done
 
-log "All cbpf_assembly_rs verification suites passed!"
+log "All cbpf_assembly verification suites passed!"

@@ -1,8 +1,8 @@
-# cbpf_assembly_rs
+# cbpf_assembly
 
 Zero-dependency, `no_std` classic BPF (cBPF) assembler, macro DSL, and user-space VM for Linux.
 
-`cbpf_assembly_rs` lets you write socket filters in a type-safe Rust DSL, validate them at compile time against the Linux kernel's cBPF verifier rules, execute them in user space for testing, and attach them to real sockets via `SO_ATTACH_FILTER` — all without any C toolchain or runtime dependencies.
+`cbpf_assembly` lets you write socket filters in a type-safe Rust DSL, validate them at compile time against the Linux kernel's cBPF verifier rules, execute them in user space for testing, and attach them to real sockets via `SO_ATTACH_FILTER` — all without any C toolchain or runtime dependencies.
 
 ## Features
 
@@ -16,7 +16,7 @@ Zero-dependency, `no_std` classic BPF (cBPF) assembler, macro DSL, and user-spac
 ## Quick Start
 
 ```rust
-use cbpf_assembly_rs::{cbpf, Assembler, PacketMeta};
+use cbpf_assembly::{cbpf, Assembler, PacketMeta};
 
 // Classic "IPv4 UDP source port 53" filter, tcpdump-style.
 let code = cbpf! {
@@ -44,7 +44,7 @@ let verdict = prog.execute(&packet_bytes, &PacketMeta::default())?;
 
 ```toml
 [dependencies]
-cbpf_assembly_rs = { version = "0.1", features = ["libc"] }
+cbpf-assembly = { version = "0.1", features = ["libc"] }
 ```
 
 ```rust

@@ -1,4 +1,4 @@
-use cbpf_assembly_rs::{cbpf, Assembler, PacketMeta};
+use cbpf_assembly::{cbpf, Assembler, PacketMeta};
 
 #[test]
 fn covers_all_load_and_ancillary_mnemonics() {

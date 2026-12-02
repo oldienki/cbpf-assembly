@@ -1,6 +1,6 @@
 use proptest::prelude::*;
 
-use cbpf_assembly_rs::{
+use cbpf_assembly::{
     AluOp, Assembler, Cond, Instruction, PacketMeta, Program, Size, SockFilter, Src, Target,
 };
 
