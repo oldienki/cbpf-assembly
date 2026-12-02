@@ -1,0 +1,17 @@
+[package]
+name = "cbpf_rs"
+version = "0.1.0"
+edition = "2024"
+description = "Zero-dependency no_std classic BPF (cBPF) assembler, macro DSL, and VM for Linux"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/oldienki/cbpf_rs"
+
+[features]
+default = []
+libc = ["dep:libc"]
+
+[dependencies]
+libc = { version = "0.2", default-features = false, optional = true }
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }
